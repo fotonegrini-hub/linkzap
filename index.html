@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>ConfirmaPresença · Evento</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background: #f5f7fa;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 40px;
+    }
+    .app-container {
+      max-width: 600px;
+      width: 100%;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      padding: 24px 20px 32px;
+      transition: all 0.2s;
+    }
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0b1b2f;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    h1 small {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #5b6f87;
+      margin-left: auto;
+    }
+    .subhead {
+      color: #3a4b60;
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+      border-left: 3px solid #25D366;
+      padding-left: 14px;
+      background: #f0f9f2;
+      border-radius: 0 12px 12px 0;
+      line-height: 1.4;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      font-weight: 500;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #2c3e50;
+      margin-bottom: 5px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d9e0e8;
+      border-radius: 18px;
+      font-size: 1rem;
+      background: #fafcff;
+      transition: 0.15s;
+      outline: none;
+    }
+    input:focus, textarea:focus {
+      border-color: #25D366;
+      box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.15);
+      background: white;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+    .row-duo {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .row-duo .form-group {
+      flex: 1 1 0;
+      min-width: 120px;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0 12px;
+    }
+    .btn {
+      border: none;
+      background: #eef2f7;
+      color: #1a2b3e;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 40px;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+      flex: 1 0 auto;
+      min-width: 110px;
+    }
+    .btn-primary {
+      background: #25D366;
+      color: white;
+      box-shadow: 0 4px 8px rgba(37, 211, 102, 0.25);
+    }
+    .btn-primary:hover {
+      background: #1ebe5a;
+      transform: scale(0.98);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #d0d9e3;
+    }
+    .btn-outline:hover {
+      background: #f0f4fa;
+    }
+    .btn-whatsapp {
+      background: #25D366;
+      color: white;
+      font-weight: 600;
+    }
+    .btn-whatsapp:hover {
+      background: #1ebe5a;
+    }
+    .btn-copy {
+      background: #eef2f7;
+      color: #1f2a3a;
+      border: 1px solid #d0d9e3;
+    }
+    .btn-copy:hover {
+      background: #e2e8f0;
+    }
+    .card-link {
+      background: #f8fafd;
+      border-radius: 24px;
+      padding: 16px 18px;
+      margin: 18px 0 12px;
+      border: 1px dashed #b7c9dd;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .card-link .link-text {
+      flex: 1;
+      font-size: 0.8rem;
+      word-break: break-all;
+      color: #1a2f47;
+      background: white;
+      padding: 6px 12px;
+      border-radius: 40px;
+      border: 1px solid #d9e2ec;
+    }
+    .badge-count {
+      background: #0b1b2f;
+      color: white;
+      border-radius: 60px;
+      padding: 4px 14px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      border-top: 1px solid #e8edf4;
+      padding-top: 20px;
+    }
+    .preview-card {
+      background: #f0f5fe;
+      border-radius: 28px;
+      padding: 22px 20px;
+      margin: 18px 0 8px;
+      border-left: 6px solid #25D366;
+    }
+    .preview-card p {
+      margin: 8px 0;
+      font-size: 0.95rem;
+      color: #1b2c41;
+    }
+    .preview-card strong {
+      color: #0b1b2f;
+    }
+    .confirm-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+    .btn-yes {
+      background: #25D366;
+      color: white;
+      font-weight: 700;
+      padding: 14px 30px;
+      border-radius: 60px;
+      border: none;
+      font-size: 1.1rem;
+      flex: 1;
+      box-shadow: 0 4px 10px rgba(37, 211, 102, 0.25);
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .btn-yes:hover {
+      background: #1daa55;
+    }
+    .btn-no {
+      background: #f1f4f9;
+      color: #2d4057;
+      font-weight: 700;
+      padding: 14px 30px;
+      border-radius: 60px;
+      border: 1px solid #d0d9e3;
+      font-size: 1.1rem;
+      flex: 1;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .btn-no:hover {
+      background: #e6ebf3;
+    }
+    .toast-msg {
+      background: #1a2b3e;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      margin-top: 20px;
+      display: inline-block;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .inline-flex {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .mt-2 { margin-top: 12px; }
+    .mb-1 { margin-bottom: 6px; }
+    .text-muted { color: #4b617b; font-size: 0.9rem; }
+    .flex-center { display: flex; align-items: center; gap: 10px; }
+    hr { border: none; border-top: 1px solid #e2eaf2; margin: 16px 0; }
+    @media (max-width: 480px) {
+      .app-container { padding: 18px 14px; }
+      .row-duo { flex-direction: column; gap: 2px; }
+      .btn-group .btn { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-container" id="app">
+  <h1>
+    📅 ConfirmaPresença
+    <small>v1.0</small>
+  </h1>
+  <div class="subhead">
+    👤 Cadastre o evento, gere o link e compartilhe via WhatsApp
+  </div>
+
+  <!-- FORMULÁRIO DE CADASTRO -->
+  <div id="formEvento">
+    <div class="row-duo">
+      <div class="form-group">
+        <label>📆 Data</label>
+        <input type="date" id="dataEvento" value="2026-08-26" />
+      </div>
+      <div class="form-group">
+        <label>⏰ Horário</label>
+        <input type="time" id="horaEvento" value="19:30" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>📍 Local</label>
+      <input type="text" id="localEvento" placeholder="Ex: Salão de festas, Rua ..." value="Espaço Jardim, Rua das Palmeiras, 123" />
+    </div>
+    <div class="form-group">
+      <label>📝 Mensagem do evento</label>
+      <textarea id="mensagemEvento" placeholder="Texto que será exibido no convite ...">Olá! Sua presença é muito importante para nós. Confirme por favor.</textarea>
+    </div>
+    <div class="form-group">
+      <label>📱 Número de WhatsApp (para receber confirmações)</label>
+      <input type="tel" id="whatsappNumero" placeholder="5511999999999" value="5511999999999" />
+      <span style="font-size:0.75rem; color:#4f6b86;">Digite com DDD, sem espaços ou símbolos (ex: 5511999999999)</span>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-primary" id="gerarLinkBtn">🔗 Gerar link de confirmação</button>
+    </div>
+  </div>
+
+  <!-- ÁREA DE LINK GERADO + AÇÕES -->
+  <div id="linkArea" style="display: none;">
+    <div class="card-link">
+      <span style="font-weight:500;">🔗 Link do evento</span>
+      <span class="link-text" id="linkGerado">https://...</span>
+    </div>
+    <div class="footer-actions">
+      <button class="btn btn-whatsapp" id="enviarWhatsBtn">📲 Enviar pelo WhatsApp</button>
+      <button class="btn btn-copy" id="copiarLinkBtn">📋 Copiar link</button>
+    </div>
+    <hr>
+    <div class="inline-flex">
+      <span class="badge-count" id="contadorPresenca">✅ 0 confirmações</span>
+      <span style="font-size:0.85rem; color:#2f4d6a;">(clique em SIM / NÃO para testar)</span>
+    </div>
+  </div>
+
+  <!-- PRÉ-VISUALIZAÇÃO DO CARD DE CONFIRMAÇÃO (igual ao que o convidado vê) -->
+  <div id="previewCard" style="margin-top: 20px; display: none;">
+    <div style="background: #f8fafd; border-radius: 28px; padding: 20px 18px; border: 1px solid #dce5ef;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <span style="font-weight: 600; font-size: 1.1rem;">📌 Confirme sua presença</span>
+        <span style="background: #eef3f9; padding: 3px 14px; border-radius: 30px; font-size:0.8rem;">convite</span>
+      </div>
+      <div id="previewConteudo">
+        <p><strong>📅 Data:</strong> <span id="previewData">--</span></p>
+        <p><strong>⏰ Horário:</strong> <span id="previewHora">--</span></p>
+        <p><strong>📍 Local:</strong> <span id="previewLocal">--</span></p>
+        <p><strong>💬 Mensagem:</strong> <span id="previewMensagem">--</span></p>
+      </div>
+      <div class="confirm-buttons">
+        <button class="btn-yes" id="simBtn">✅ SIM, VOU COMPARECER</button>
+        <button class="btn-no" id="naoBtn">❌ NÃO VOU</button>
+      </div>
+      <div id="feedbackPreview" style="margin-top: 12px; font-weight: 500; min-height: 24px; color: #1f3a4b;"></div>
+    </div>
+  </div>
+
+  <!-- TOAST / feedback rápido -->
+  <div id="toast" class="toast-msg" style="display: none;"></div>
+</div>
+
+<script>
+  (function() {
+    // Elementos DOM
+    const dataInput = document.getElementById('dataEvento');
+    const horaInput = document.getElementById('horaEvento');
+    const localInput = document.getElementById('localEvento');
+    const mensagemInput = document.getElementById('mensagemEvento');
+    const whatsappInput = document.getElementById('whatsappNumero');
+
+    const linkArea = document.getElementById('linkArea');
+    const linkGeradoSpan = document.getElementById('linkGerado');
+    const previewCard = document.getElementById('previewCard');
+    const previewData = document.getElementById('previewData');
+    const previewHora = document.getElementById('previewHora');
+    const previewLocal = document.getElementById('previewLocal');
+    const previewMensagem = document.getElementById('previewMensagem');
+    const contadorSpan = document.getElementById('contadorPresenca');
+    const feedbackPreview = document.getElementById('feedbackPreview');
+
+    const gerarLinkBtn = document.getElementById('gerarLinkBtn');
+    const enviarWhatsBtn = document.getElementById('enviarWhatsBtn');
+    const copiarLinkBtn = document.getElementById('copiarLinkBtn');
+    const simBtn = document.getElementById('simBtn');
+    const naoBtn = document.getElementById('naoBtn');
+    const toast = document.getElementById('toast');
+
+    // Estado
+    let eventoData = {
+      data: dataInput.value || '2026-08-26',
+      hora: horaInput.value || '19:30',
+      local: localInput.value || 'Espaço Jardim, Rua das Palmeiras, 123',
+      mensagem: mensagemInput.value || 'Olá! Sua presença é muito importante para nós. Confirme por favor.',
+      whatsapp: whatsappInput.value || '5511999999999',
+    };
+    let linkGerado = '';
+    let confirmacoes = 0; // contagem de SIM
+
+    // Atualiza objeto eventoData a partir dos campos
+    function atualizarEvento() {
+      eventoData.data = dataInput.value;
+      eventoData.hora = horaInput.value;
+      eventoData.local = localInput.value;
+      eventoData.mensagem = mensagemInput.value;
+      eventoData.whatsapp = whatsappInput.value;
+    }
+
+    // Gerar link (simula um link único com base nos dados)
+    function gerarLink() {
+      atualizarEvento();
+      // Cria um hash simples com os dados para simular link único
+      const raw = `${eventoData.data}|${eventoData.hora}|${eventoData.local}|${eventoData.mensagem}|${eventoData.whatsapp}`;
+      let hash = 0;
+      for (let i = 0; i < raw.length; i++) {
+        const char = raw.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash = hash & hash; // 32bit
+      }
+      const fakeId = Math.abs(hash).toString(36).substring(0, 10);
+      // Gera url com base na origem
+      const baseUrl = window.location.origin + window.location.pathname;
+      const link = `${baseUrl}?evento=${fakeId}&data=${encodeURIComponent(eventoData.data)}&hora=${encodeURIComponent(eventoData.hora)}&local=${encodeURIComponent(eventoData.local)}&msg=${encodeURIComponent(eventoData.mensagem)}&whats=${encodeURIComponent(eventoData.whatsapp)}`;
+      linkGerado = link;
+      linkGeradoSpan.textContent = link;
+      return link;
+    }
+
+    // Atualiza pré-visualização do card (o que o convidado vê)
+    function atualizarPreview() {
+      previewData.textContent = eventoData.data || '—';
+      previewHora.textContent = eventoData.hora || '—';
+      previewLocal.textContent = eventoData.local || '—';
+      previewMensagem.textContent = eventoData.mensagem || '—';
+    }
+
+    // Exibe toast temporário
+    function mostrarToast(texto, cor = '#1a2b3e') {
+      toast.style.display = 'block';
+      toast.textContent = texto;
+      toast.style.background = cor;
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3000);
+    }
+
+    // Atualizar contador de confirmações
+    function atualizarContador() {
+      contadorSpan.textContent = `✅ ${confirmacoes} confirmações`;
+    }
+
+    // Ação SIM (registra confirmação e envia para o WhatsApp cadastrado)
+    function confirmarPresenca() {
+      confirmacoes += 1;
+      atualizarContador();
+      const mensagemConfirmacao = `✅ Presença confirmada!\nA pessoa confirmou presença no evento.`;
+      // Envia via WhatsApp para o número cadastrado (se houver)
+      const numero = eventoData.whatsapp.replace(/\D/g, '');
+      if (numero && numero.length >= 10) {
+        const url = `https://api.whatsapp.com/send?phone=${numero}&text=${encodeURIComponent(mensagemConfirmacao)}`;
+        window.open(url, '_blank');
+        mostrarToast('📨 Confirmação enviada para o WhatsApp do organizador', '#075e54');
+      } else {
+        mostrarToast('⚠️ Número de WhatsApp inválido ou não preenchido.', '#b33c3c');
+      }
+      feedbackPreview.innerHTML = '✅ Você confirmou presença! O organizador foi notificado.';
+      feedbackPreview.style.color = '#1f8b4c';
+    }
+
+    function recusarPresenca() {
+      const mensagemRecusa = `❌ Não poderá comparecer.`;
+      const numero = eventoData.whatsapp.replace(/\D/g, '');
+      if (numero && numero.length >= 10) {
+        const url = `https://api.whatsapp.com/send?phone=${numero}&text=${encodeURIComponent(mensagemRecusa)}`;
+        window.open(url, '_blank');
+        mostrarToast('📨 Recusa enviada para o organizador', '#b33c3c');
+      } else {
+        mostrarToast('⚠️ Número de WhatsApp inválido ou não preenchido.', '#b33c3c');
+      }
+      feedbackPreview.innerHTML = '❌ Você não poderá comparecer.';
+      feedbackPreview.style.color = '#b33c3c';
+    }
+
+    // Evento de gerar link
+    gerarLinkBtn.addEventListener('click', function() {
+      atualizarEvento();
+      // Validação simples
+      if (!eventoData.whatsapp || eventoData.whatsapp.length < 10) {
+        mostrarToast('⚠️ Preencha o número de WhatsApp com DDD (ex: 5511999999999)', '#b33c3c');
+        return;
+      }
+      const link = gerarLink();
+      linkArea.style.display = 'block';
+      previewCard.style.display = 'block';
+      atualizarPreview();
+      // Limpa feedback
+      feedbackPreview.innerHTML = '';
+      mostrarToast('✅ Link gerado com sucesso!', '#1a7a3a');
+      // Atualiza contador
+      atualizarContador();
+    });
+
+    // Enviar pelo WhatsApp (compartilha o link)
+    enviarWhatsBtn.addEventListener('click', function() {
+      if (!linkGerado) {
+        mostrarToast('⚠️ Gere o link primeiro.', '#b33c3c');
+        return;
+      }
+      const numero = eventoData.whatsapp.replace(/\D/g, '');
+      // Envia o link para o número cadastrado? Mas a instrução é "enviar para a pessoa" 
+      // De acordo com o requisito: o link deve ser enviado para a pessoa pelo WhatsApp.
+      // Usaremos um share com texto.
+      const mensagemCompartilhar = `📅 Confirme sua presença no evento:\n${linkGerado}`;
+      if (numero && numero.length >= 10) {
+        const url = `https://api.whatsapp.com/send?phone=${numero}&text=${encodeURIComponent(mensagemCompartilhar)}`;
+        window.open(url, '_blank');
+      } else {
+        // fallback: compartilhar via WhatsApp com número vazio (abre contato)
+        const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(mensagemCompartilhar)}`;
+        window.open(url, '_blank');
+        mostrarToast('📲 Abrindo WhatsApp para compartilhar o link', '#075e54');
+      }
+    });
+
+    // Copiar link
+    copiarLinkBtn.addEventListener('click', function() {
+      if (!linkGerado) {
+        mostrarToast('⚠️ Gere o link primeiro.', '#b33c3c');
+        return;
+      }
+      navigator.clipboard.writeText(linkGerado).then(() => {
+        mostrarToast('📋 Link copiado para a área de transferência!', '#1a2b3e');
+      }).catch(() => {
+        // fallback
+        const textarea = document.createElement('textarea');
+        textarea.value = linkGerado;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        mostrarToast('📋 Link copiado!', '#1a2b3e');
+      });
+    });
+
+    // Botões SIM e NÃO (na pré-visualização)
+    simBtn.addEventListener('click', function() {
+      if (!linkGerado) {
+        mostrarToast('⚠️ Gere o link do evento primeiro.', '#b33c3c');
+        return;
+      }
+      confirmarPresenca();
+    });
+
+    naoBtn.addEventListener('click', function() {
+      if (!linkGerado) {
+        mostrarToast('⚠️ Gere o link do evento primeiro.', '#b33c3c');
+        return;
+      }
+      recusarPresenca();
+    });
+
+    // Ao carregar, preenche preview se houver parâmetros na URL (simula link externo)
+    (function carregarParams() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('data') && params.has('hora') && params.has('local')) {
+        const data = params.get('data');
+        const hora = params.get('hora');
+        const local = params.get('local');
+        const msg = params.get('msg') || 'Confirme sua presença!';
+        const whats = params.get('whats') || '';
+        if (data) dataInput.value = data;
+        if (hora) horaInput.value = hora;
+        if (local) localInput.value = local;
+        if (msg) mensagemInput.value = msg;
+        if (whats) whatsappInput.value = whats;
+        // Atualiza evento e gera link
+        atualizarEvento();
+        const link = gerarLink();
+        linkArea.style.display = 'block';
+        previewCard.style.display = 'block';
+        atualizarPreview();
+        atualizarContador();
+        mostrarToast('🔗 Evento carregado via link!', '#0b4b6b');
+        // Altera contador de acordo com confirmações salvas? manter zero.
+        confirmacoes = 0;
+        atualizarContador();
+      }
+    })();
+
+    // Atualizar preview sempre que campos mudarem (se link já gerado)
+    [dataInput, horaInput, localInput, mensagemInput, whatsappInput].forEach(el => {
+      el.addEventListener('input', function() {
+        if (linkGerado) {
+          atualizarEvento();
+          atualizarPreview();
+          // Regerar link? melhor manter, mas atualiza os dados internos
+          // Regerar link apenas se o usuário clicar em gerar novamente.
+        }
+      });
+    });
+
+    // Inicializar contador
+    atualizarContador();
+    // Esconder elementos que devem aparecer após gerar
+    linkArea.style.display = 'none';
+    previewCard.style.display = 'none';
+  })();
+</script>
+</body>
+</html>
